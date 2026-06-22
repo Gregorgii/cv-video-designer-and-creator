@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Георгий Маврин</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f8f9fa;
+            --bg-card: #ffffff;
+            --border: #e2e5ea;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-light: #eff6ff;
+            --text: #1a1a2e;
+            --text-secondary: #4b5563;
+            --text-muted: #9ca3af;
+            --font: 'Inter', system-ui, -apple-system, sans-serif;
+            --max-width: 720px;
+            --radius: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--accent-hover);
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-card);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--text);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .lang-toggle {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 4px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            font-family: var(--font);
+            transition: all 0.15s;
+        }
+
+        .lang-toggle:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Sections */
+        section {
+            padding: 64px 0;
+        }
+
+        section + section {
+            border-top: 1px solid var(--border);
+        }
+
+        h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0 64px;
+        }
+
+        .hero .hero-inner {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .hero-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .hero .role {
+            font-size: 18px;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            max-width: 560px;
+        }
+
+        .hero-actions {
+            margin-top: 24px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: var(--font);
+            cursor: pointer;
+            transition: all 0.15s;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* About */
+        .about p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .about p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        /* Experience */
+        .exp-item {
+            margin-bottom: 32px;
+        }
+
+        .exp-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+            margin-bottom: 4px;
+        }
+
+        .exp-company {
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .exp-period {
+            font-size: 13px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .exp-role {
+            font-size: 14px;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .exp-items {
+            list-style: none;
+        }
+
+        .exp-items li {
+            color: var(--text-secondary);
+            font-size: 14px;
+            padding: 4px 0;
+            padding-left: 18px;
+            position: relative;
+        }
+
+        .exp-items li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--text-muted);
+        }
+
+        /* Skills */
+        .skill-group {
+            margin-bottom: 28px;
+        }
+
+        .skill-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .skill-group h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            padding: 6px 14px;
+            background: var(--accent-light);
+            border: 1px solid transparent;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--accent);
+        }
+
+        .skill-tag-plain {
+            padding: 6px 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        /* AI section */
+        .ai-note {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+        }
+
+        .ai-note p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Education */
+        .edu {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .edu h3 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .edu .degree {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .edu .period {
+            font-size: 13px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        /* Contact */
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+            transition: border-color 0.15s;
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent);
+        }
+
+        .contact-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .contact-icon {
+            font-size: 16px;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            background: var(--bg);
+        }
+
+        /* Footer */
+        footer {
+            padding: 24px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Portfolio */
+        .portfolio-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .portfolio-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: border-color 0.15s;
+        }
+
+        .portfolio-card:hover {
+            border-color: var(--accent);
+        }
+
+        .portfolio-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .portfolio-card-icon {
+            font-size: 22px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: var(--accent-light);
+            flex-shrink: 0;
+        }
+
+        .portfolio-card-title {
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .portfolio-card-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .portfolio-card p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .portfolio-card-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .portfolio-card-tools span {
+            padding: 3px 10px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        /* Carousel */
+        .carousel {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            user-select: none;
+        }
+
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.4s ease;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg);
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 420px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: #fff;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 22px;
+            cursor: pointer;
+            transition: background 0.15s;
+            z-index: 10;
+            font-family: var(--font);
+            line-height: 1;
+        }
+
+        .carousel-btn:hover {
+            background: rgba(0,0,0,0.8);
+        }
+
+        .carousel-prev { left: 12px; }
+        .carousel-next { right: 12px; }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+        }
+
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border);
+            cursor: pointer;
+            transition: background 0.2s;
+            border: none;
+            padding: 0;
+        }
+
+        .carousel-dot.active {
+            background: var(--accent);
+        }
+
+        .carousel-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 0 12px 12px;
+        }
+
+        @media (max-width: 600px) {
+            .carousel-slide img {
+                height: 260px;
+            }
+            .carousel-btn {
+                width: 32px;
+                height: 32px;
+                font-size: 18px;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .hero .hero-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-photo {
+                width: 100px;
+                height: 100px;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            section {
+                padding: 48px 0;
+            }
+
+            .exp-header {
+                flex-direction: column;
+            }
+
+            .contact-links {
+                flex-direction: column;
+            }
+
+            .contact-item {
+                width: 100%;
+            }
+
+            nav {
+                gap: 16px;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <span class="logo">Георгий Маврин</span>
+            <nav>
+                <a href="#about" data-i18n="nav_about">Обо мне</a>
+                <a href="#experience" data-i18n="nav_exp">Опыт</a>
+                <a href="#skills" data-i18n="nav_skills">Навыки</a>
+                <a href="#portfolio" data-i18n="nav_portfolio">Портфолио</a>
+                <a href="#contact" data-i18n="nav_contact">Контакты</a>
+                <button class="lang-toggle" id="langToggle">EN</button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-inner">
+                <img src="IMG_2414.png" alt="Georgy Mavrin" class="hero-photo">
+                <div>
+                    <h1 data-i18n="hero_name">Георгий Маврин</h1>
+                    <div class="role" data-i18n="hero_role">Видеодизайнер / Моушн-дизайнер</div>
+                    <p data-i18n="hero_desc">After Effects (трекинг, ротоскопинг, композитинг, моушн-графика) и Blender (3D-моделирование, анимация). Коллажирование, рисование на видео, AR-прототипы.</p>
+                    <div class="hero-actions">
+                        <a href="#contact" class="btn btn-primary" data-i18n="hero_cta">Связаться</a>
+                        <a href="#portfolio" class="btn btn-outline" data-i18n="hero_cta2">Портфолио</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <h2 data-i18n="about_title">Обо мне</h2>
+            <p data-i18n="about_p1">Закончил ИТМО по специальности «Мехатроника и робототехника». Интересуюсь motion-дизайном, 3D-моделированием и созданием видео.</p>
+            <p data-i18n="about_p2">Работаю с трекингом, ротоскопингом, композитингом и коллажированием. Использую AI для отдельных задач в пайплайне.</p>
+            <p data-i18n="about_p3">Работаю бэкенд-разработчиком в Альфа-Банке (Java, Spring, PostgreSQL, Kafka).</p>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="container">
+            <h2 data-i18n="exp_title">Опыт работы</h2>
+
+            <div class="exp-item">
+                <div class="exp-header">
+                    <span class="exp-company" data-i18n="exp_1_company">Пет-проекты</span>
+                    <span class="exp-period" data-i18n="exp_1_period">2022 — настоящее время</span>
+                </div>
+                <div class="exp-role" data-i18n="exp_1_role">Моушн-дизайнер</div>
+                <ul class="exp-items">
+                    <li data-i18n="exp_1_1">Создаю 3D-сцены и небольшие в Blender: моделирование, шейдинг, рендер (Cycles/Eevee), связка с Blender Python API</li>
+                    <li data-i18n="exp_1_2">After Effects: моушн-графика, трекинг (Mocha AE), ротоскопинг, коллажирование, композитинг, рисование на видео</li>
+                    <li data-i18n="exp_1_3">Разрабатывал AR-прототипы и интерактивные приложения на Unity (C#) с интеграцией компьютерного зрения</li>
+                    <li data-i18n="exp_1_4">Знаком и интересуюсь AI для генерации видео и автоматизации рутинных задач</li>
+                    <li data-i18n="exp_1_5">Adobe Photoshop (композитинг), Premiere Pro (монтаж)</li>
+                </ul>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-header">
+                    <span class="exp-company" data-i18n="exp_2_company">Дипломный проект, ИТМО</span>
+                    <span class="exp-period" data-i18n="exp_2_period">Январь 2026 — Май 2026</span>
+                </div>
+                <div class="exp-role" data-i18n="exp_2_role">Разработчик / Project Lead</div>
+                <ul class="exp-items">
+                    <li data-i18n="exp_2_1">Разработал pipeline компьютерного зрения для распознавания жестов (OpenCV, MediaPipe)</li>
+                    <li data-i18n="exp_2_2">Создал визуализацию ключевых точек и анимацию скелета поверх видео — опыт работы с кадрами, трекингом и композитингом</li>
+                    <li data-i18n="exp_2_3">Интегрировал модель в прототип приложения, тестировал на реальных данных</li>
+                </ul>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-header">
+                    <span class="exp-company" data-i18n="exp_3_company">Альфа-Банк</span>
+                    <span class="exp-period" data-i18n="exp_3_period">Сентябрь 2024 — настоящее время</span>
+                </div>
+                <div class="exp-role" data-i18n="exp_3_role">Бэкенд-разработчик (Java, Spring Boot)</div>
+                <ul class="exp-items">
+                    <li data-i18n="exp_3_1">Разрабатываю бэкенд на Java 21 + Spring Boot, интегрирую внешние сервисы для системы принятия решений (кредитные продукты)</li>
+                    <li data-i18n="exp_3_2">Переписывал legacy-сервисы с Groovy на Spring, унифицируя поддержку и оптимизацию</li>
+                    <li data-i18n="exp_3_3">Работаю с PostgreSQL, Redis и Kafka в высоконагруженной среде, участвую в код-ревью</li>
+                </ul>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-header">
+                    <span class="exp-company" data-i18n="exp_4_company">Учебные проекты, ИТМО</span>
+                    <span class="exp-period" data-i18n="exp_4_period">2022 — 2024</span>
+                </div>
+                <div class="exp-role" data-i18n="exp_4_role">Разработчик / инженер</div>
+                <ul class="exp-items">
+                    <li data-i18n="exp_4_1">Создал автономного гусеничного робота: компьютерное зрение (AruCo), моделирование симуляции в CoppeliaSim</li>
+                    <li data-i18n="exp_4_2">Разработал фреймворк для SiL-симуляции на Python с интеграцией C++</li>
+                    <li data-i18n="exp_4_3">Писал AR-приложения на Unity с распознаванием меток</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2 data-i18n="skills_title">Навыки</h2>
+
+            <div class="skill-group">
+                <h3 data-i18n="skills_video_title">Видеопроизводство и моушн</h3>
+                <div class="skill-tags" id="videoSkills">
+                    <!-- generated by js -->
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <h3 data-i18n="skills_3d_title">3D и геймдев</h3>
+                <div class="skill-tags" id="d3Skills">
+                    <!-- generated by js -->
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <h3 data-i18n="skills_ai_title">AI и автоматизация</h3>
+                <div class="skill-tags" id="aiSkills">
+                    <!-- generated by js -->
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <h3 data-i18n="skills_tech_title">Технические</h3>
+                <div class="skill-tags" id="techSkills">
+                    <!-- generated by js -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tools">
+        <div class="container">
+            <h2 data-i18n="tools_title">AI и инструменты</h2>
+            <div class="ai-note">
+                <p data-i18n="tools_desc">Использую Runway и Pika для генерации видео, Nano Banana для референсов. Пишу скрипты на Python и с помощью нейронок для автоматизации в Blender и After Effects.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container">
+            <h2 data-i18n="edu_title">Образование</h2>
+            <div class="edu">
+                <div>
+                    <h3 data-i18n="edu_univ">Университет ИТМО</h3>
+                    <div class="degree" data-i18n="edu_degree">Мехатроника и робототехника, 15.03.06</div>
+                </div>
+                <span class="period" data-i18n="edu_period">2022 — 2026</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="container">
+            <h2 data-i18n="portfolio_title">Творческие проекты</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-card">
+                    <div class="portfolio-card-header">
+                        <div class="portfolio-card-icon">🎨</div>
+                        <div>
+                            <div class="portfolio-card-title" data-i18n="portfolio_blender_title">Blender</div>
+                            <div class="portfolio-card-subtitle" data-i18n="portfolio_blender_sub">3D-моделирование и анимация</div>
+                        </div>
+                    </div>
+                    <p data-i18n="portfolio_blender_desc">Создаю 3D-модели, сцены и анимации. Работаю с геометрическими нодами, шейдингом, риггингом. Знаком с Blender Python API для автоматизации пайплайнов.</p>
+                    <div class="portfolio-card-tools">
+                        <span>Blender</span>
+                        <span>Blender Python API</span>
+                        <span>Eevee / Cycles</span>
+                        <span>Geometry Nodes</span>
+                    </div>
+                </div>
+                <div class="portfolio-card">
+                    <div class="portfolio-card-header">
+                        <div class="portfolio-card-icon">🎬</div>
+                        <div>
+                            <div class="portfolio-card-title" data-i18n="portfolio_ae_title">After Effects</div>
+                            <div class="portfolio-card-subtitle" data-i18n="portfolio_ae_sub">Композитинг, трекинг, ротоскопинг</div>
+                        </div>
+                    </div>
+                    <p data-i18n="portfolio_ae_desc">Моушн-графика, трекинг (Mocha AE), ротоскопинг, коллажирование, композитинг, рисование на видео.</p>
+                    <div class="portfolio-card-tools">
+                        <span>After Effects</span>
+                        <span>Mocha Pro</span>
+                        <span>Ротоскопинг</span>
+                        <span>Композитинг</span>
+                        <span>Трекинг</span>
+                        <span>Fusion</span>
+                        <span>Expression Scripts</span>
+                    </div>
+                </div>
+                <div class="portfolio-card">
+                    <div class="portfolio-card-header">
+                        <div class="portfolio-card-icon">🎮</div>
+                        <div>
+                            <div class="portfolio-card-title" data-i18n="portfolio_unity_title">Unity</div>
+                            <div class="portfolio-card-subtitle" data-i18n="portfolio_unity_sub">Интерактивные приложения и AR</div>
+                        </div>
+                    </div>
+                    <p data-i18n="portfolio_unity_desc">Разрабатываю небольшие игры и AR-приложения на Unity (C#). Работаю с анимацией, физикой, UI. Собирал AR-прототипы с распознаванием меток и интеграцией компьютерного зрения.</p>
+                    <div class="portfolio-card-tools">
+                        <span>Unity</span>
+                        <span>C#</span>
+                        <span>AR Foundation</span>
+                        <span>Figma</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 32px;">
+                <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 16px;" data-i18n="portfolio_works_title">Работы</h3>
+                <div class="carousel" id="worksCarousel">
+                    <div class="carousel-inner" id="carouselInner">
+                        <div class="carousel-slide active">
+                            <img src="works-ss-2.png" alt="Скриншот проекта">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="works-ss-3.png" alt="Скриншот проекта">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="works-ss-5.png" alt="Скриншот проекта">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="works-nano-juice.png" alt="Nano Banana — juice carton">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="works-nano-paw.png" alt="Nano Banana — dog paw">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="works-ss-1.png" alt="Скриншот проекта">
+                        </div>
+                    </div>
+                    <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Previous">‹</button>
+                    <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Next">›</button>
+                    <div class="carousel-dots" id="carouselDots"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 data-i18n="contact_title">Контакты</h2>
+            <div class="contact-links">
+                <a href="mailto:mavringosha322@gmail.com" class="contact-item">
+                    <span class="contact-icon">@</span>
+                    <span>
+                        <div class="contact-label" data-i18n="contact_email_label">Email</div>
+                        mavringosha322@gmail.com
+                    </span>
+                </a>
+                <a href="https://t.me/zezwod" target="_blank" class="contact-item">
+                    <span class="contact-icon">💬</span>
+                    <span>
+                        <div class="contact-label" data-i18n="contact_tg_label">Telegram</div>
+                        @zezwod
+                    </span>
+                </a>
+                <a href="tel:+79276201123" class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <span>
+                        <div class="contact-label" data-i18n="contact_phone_label">Телефон</div>
+                        +7 927 620-11-23
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <span data-i18n="footer_text">© 2026 Георгий Маврин</span>
+        </div>
+    </footer>
+
+    <script>
+        const TRANSLATIONS = {
+            ru: {
+                nav_about: 'Обо мне',
+                nav_exp: 'Опыт',
+                nav_skills: 'Навыки',
+                nav_portfolio: 'Портфолио',
+                nav_contact: 'Контакты',
+                hero_name: 'Георгий Маврин',
+                hero_role: 'Видеодизайнер / Моушн-дизайнер',
+                hero_desc: 'After Effects (трекинг, ротоскопинг, композитинг, моушн-графика) и Blender (3D-моделирование, анимация). Коллажирование, рисование на видео, AR-прототипы.',
+                hero_cta: 'Связаться',
+                hero_cta2: 'Портфолио',
+                about_title: 'Обо мне',
+                about_p1: 'Заканчиваю ИТМО по специальности «Мехатроника и робототехника». Занимаюсь motion-дизайном, 3D-моделированием и созданием видео.',
+                about_p2: 'Работаю с трекингом, ротоскопингом, композитингом и коллажированием. Использую AI для отдельных задач в пайплайне.',
+                about_p3: 'Работаю бэкенд-разработчиком в Альфа-Банке (Java, Spring, PostgreSQL, Kafka).',
+                exp_title: 'Опыт работы',
+                exp_1_company: 'Фриланс / Пет-проекты',
+                exp_1_period: '2022 — настоящее время',
+                exp_1_role: 'Моушн-дизайнер',
+                exp_1_1: 'Создаю 3D-сцены и анимации в Blender: моделирование, шейдинг, рендер (Cycles/Eevee)',
+                exp_1_2: 'After Effects: моушн-графика, трекинг (Mocha AE), ротоскопинг, коллажирование, композитинг, рисование на видео',
+                exp_1_3: 'Разрабатываю AR-прототипы и интерактивные приложения на Unity (C#) с интеграцией компьютерного зрения',
+                exp_1_4: 'Использую AI для генерации видео и автоматизации рутинных задач',
+                exp_1_5: 'Adobe Photoshop (композитинг), Premiere Pro (монтаж)',
+                exp_2_company: 'Дипломный проект, ИТМО',
+                exp_2_period: 'Январь 2026 — Май 2026',
+                exp_2_role: 'Разработчик / Project Lead',
+                exp_2_1: 'Разработал pipeline компьютерного зрения для распознавания жестов (OpenCV, MediaPipe)',
+                exp_2_2: 'Создал визуализацию ключевых точек и анимацию скелета поверх видео — опыт работы с кадрами, трекингом и композитингом',
+                exp_2_3: 'Интегрировал модель в прототип приложения, тестировал на реальных данных',
+                exp_3_company: 'Альфа-Банк',
+                exp_3_period: 'Сентябрь 2024 — настоящее время',
+                exp_3_role: 'Бэкенд-разработчик (Java, Spring Boot)',
+                exp_3_1: 'Разрабатываю бэкенд на Java 21 + Spring Boot, интегрирую внешние сервисы для системы принятия решений',
+                exp_3_2: 'Переписывал legacy-сервисы с Groovy на Spring, унифицируя поддержку и оптимизацию',
+                exp_3_3: 'Работаю с PostgreSQL, Redis и Kafka в высоконагруженной среде, участвую в код-ревью',
+                exp_4_company: 'Учебные проекты, ИТМО',
+                exp_4_period: '2022 — 2024',
+                exp_4_role: 'Разработчик / инженер',
+                exp_4_1: 'Создал автономного гусеничного робота: компьютерное зрение (AruCo), моделирование симуляции в CoppeliaSim',
+                exp_4_2: 'Разработал фреймворк для SiL-симуляции на Python с интеграцией C++',
+                exp_4_3: 'Писал AR-приложения на Unity с распознаванием меток',
+                skills_title: 'Навыки',
+                skills_video_title: 'Видеопроизводство и моушн',
+                skills_video_items: ['After Effects', 'Mocha AE', 'Adobe Fusion', 'Premiere Pro', 'Композитинг', 'Трекинг', 'Ротоскопинг', 'Коллажирование', 'Рисование на видео', 'Цветокоррекция', 'Моушн-графика', 'Типографика'],
+                skills_3d_title: '3D и геймдев',
+                skills_3d_items: ['Blender', '3Ds-Max', 'Blender Python API', 'Geometry Nodes', 'Cycles / Eevee', 'Unity', 'C#', 'AR Foundation', 'Figma'],
+                skills_ai_title: 'AI и автоматизация',
+                skills_ai_items: ['Runway', 'Pika', 'Nano banana', 'ChatGPT', 'opencode / LangChain', 'Python-скриптинг'],
+                skills_tech_title: 'Технические (бэкграунд)',
+                skills_tech_items: ['Python', 'Java', 'C++', 'OpenCV', 'Linux', 'Git', 'PostgreSQL', 'Docker'],
+                tools_title: 'AI и инструменты',
+                tools_desc: 'Использую Runway и Pika для генерации видео, Nano banana для референсов. Пишу скрипты на Python для автоматизации в Blender и After Effects.',
+                portfolio_title: 'Творческие проекты',
+                portfolio_blender_title: 'Blender',
+                portfolio_blender_sub: '3D-моделирование и анимация',
+                portfolio_blender_desc: 'Создаю 3D-модели, сцены и анимации. Работаю с геометрическими нодами, шейдингом, риггингом. Знаком с Blender Python API для автоматизации пайплайнов.',
+                portfolio_ae_title: 'After Effects',
+                portfolio_ae_sub: 'Композитинг, трекинг, ротоскопинг',
+                portfolio_works_title: 'Работы',
+                portfolio_ae_desc: 'Моушн-графика, трекинг (Mocha AE), ротоскопинг, коллажирование, композитинг, рисование на видео.',
+                portfolio_unity_title: 'Unity',
+                portfolio_unity_sub: 'Интерактивные приложения и AR',
+                portfolio_unity_desc: 'Разрабатываю небольшие игры и AR-приложения на Unity (C#). Работаю с анимацией, физикой, UI. Собирал AR-прототипы с распознаванием меток и интеграцией компьютерного зрения.',
+                edu_title: 'Образование',
+                edu_univ: 'Университет ИТМО',
+                edu_degree: 'Мехатроника и робототехника, 15.03.06',
+                edu_period: '2022 — 2026',
+                contact_title: 'Контакты',
+                contact_email_label: 'Email',
+                contact_tg_label: 'Telegram',
+                contact_phone_label: 'Телефон',
+                footer_text: '© 2026 Георгий Маврин'
+            },
+            en: {
+                nav_about: 'About',
+                nav_exp: 'Experience',
+                nav_skills: 'Skills',
+                nav_portfolio: 'Portfolio',
+                nav_contact: 'Contact',
+                hero_name: 'Georgy Mavrin',
+                hero_role: 'Video Designer / Motion Designer',
+                hero_desc: 'After Effects (tracking, rotoscoping, compositing, motion graphics) and Blender (3D modeling, animation). Collaging, painting on video, AR prototypes.',
+                hero_cta: 'Get in touch',
+                hero_cta2: 'Portfolio',
+                about_title: 'About Me',
+                about_p1: 'Graduating from ITMO University in Mechatronics and Robotics. Work on motion design, 3D modeling and video production.',
+                about_p2: 'Work with tracking, rotoscoping, compositing and collaging. Use AI for specific tasks in the pipeline.',
+                about_p3: 'Work as a backend developer at Alfa-Bank (Java, Spring, PostgreSQL, Kafka).',
+                exp_title: 'Experience',
+                exp_1_company: 'Freelance / Pet Projects',
+                exp_1_period: '2023 — Present',
+                exp_1_role: 'Motion Designer',
+                exp_1_1: 'Create 3D scenes and animations in Blender: modeling, shading, rendering (Cycles/Eevee)',
+                exp_1_2: 'After Effects: motion graphics, tracking (Mocha AE), rotoscoping, collaging, compositing, painting on video',
+                exp_1_3: 'Develop AR prototypes and interactive apps in Unity (C#) with computer vision integration',
+                exp_1_4: 'Use AI for video generation and automating routine tasks',
+                exp_1_5: 'Adobe Photosop (compositing), Premiere Pro (editing)',
+                exp_2_company: 'Graduation Project, ITMO',
+                exp_2_period: 'Jan 2026 — May 2026',
+                exp_2_role: 'Developer / Project Lead',
+                exp_2_1: 'Built a computer vision pipeline for hand gesture recognition (OpenCV, MediaPipe)',
+                exp_2_2: 'Created keypoint visualization and skeleton animation over video — frame-by-frame tracking and compositing experience',
+                exp_2_3: 'Integrated the model into a prototype app, tested on real data',
+                exp_3_company: 'Alfa-Bank',
+                exp_3_period: 'Sep 2024 — Present',
+                exp_3_role: 'Backend Developer (Java, Spring Boot)',
+                exp_3_1: 'Develop backend on Java 21 + Spring Boot, integrate external services for the decision-making system',
+                exp_3_2: 'Rewrote legacy services from Groovy to Spring, unifying support and optimization',
+                exp_3_3: 'Work with PostgreSQL, Redis and Kafka in a high-load environment, participate in code review',
+                exp_4_company: 'Academic Projects, ITMO',
+                exp_4_period: '2022 — 2024',
+                exp_4_role: 'Developer / Engineer',
+                exp_4_1: 'Built an autonomous tracked robot: computer vision (AruCo), simulation modeling in CoppeliaSim',
+                exp_4_2: 'Developed a framework for SiL simulation in Python with C++ integration',
+                exp_4_3: 'Wrote AR applications in Unity with marker recognition',
+                skills_title: 'Skills',
+                skills_video_title: 'Video Production & Motion',
+                skills_video_items: ['After Effects', 'Mocha AE', 'Adobe Photshop', 'Premiere Pro', 'Compositing', 'Tracking', 'Rotoscoping', 'Collaging', 'Paint on video', 'Color Grading', 'Motion Graphics', 'Typography'],
+                skills_3d_title: '3D & Game Dev',
+                skills_3d_items: ['Blender', '3Ds-Max', 'Blender Python API', 'Geometry Nodes', 'Cycles / Eevee', 'Unity', 'C#', 'AR Foundation', 'Figma'],
+                skills_ai_title: 'AI & Automation',
+                skills_ai_items: ['Runway', 'Pika', 'Nano banana', 'ChatGPT', 'opencode / LangChain', 'Python Scripting'],
+                skills_tech_title: 'Technical (Background)',
+                skills_tech_items: ['Python', 'Java', 'C++', 'OpenCV', 'Linux', 'Git', 'PostgreSQL', 'Docker'],
+                tools_title: 'AI & Tools',
+                tools_desc: 'Use Runway and Pika for video generation, Nano banana for references. Write Python scripts for automation in Blender and After Effects.',
+                portfolio_title: 'Creative Projects',
+                portfolio_blender_title: 'Blender',
+                portfolio_blender_sub: '3D Modeling & Animation',
+                portfolio_blender_desc: 'Create 3D models, scenes and animations. Work with geometry nodes, shading, rigging. Familiar with Blender Python API for pipeline automation.',
+                portfolio_ae_title: 'After Effects',
+                portfolio_ae_sub: 'Compositing, tracking, rotoscoping',
+                portfolio_works_title: 'Works',
+                portfolio_ae_desc: 'Motion graphics, tracking (Mocha AE), rotoscoping, collaging, compositing, painting on video.',
+                portfolio_unity_title: 'Unity',
+                portfolio_unity_sub: 'Interactive Apps & AR',
+                portfolio_unity_desc: 'Build small games and AR applications in Unity (C#). Work with animation, physics, UI. Built AR prototypes with marker tracking and computer vision integration.',
+                edu_title: 'Education',
+                edu_univ: 'ITMO University',
+                edu_degree: 'Mechatronics and Robotics, 15.03.06',
+                edu_period: '2022 — 2026',
+                contact_title: 'Contact',
+                contact_email_label: 'Email',
+                contact_tg_label: 'Telegram',
+                contact_phone_label: 'Phone',
+                footer_text: '© 2026 Georgy Mavrin'
+            }
+        };
+
+        let currentLang = 'ru';
+
+        function renderSkills(lang) {
+            const t = TRANSLATIONS[lang];
+            const groups = [
+                { id: 'videoSkills', items: t.skills_video_items, cls: 'skill-tag' },
+                { id: 'd3Skills', items: t.skills_3d_items, cls: 'skill-tag-plain' },
+                { id: 'aiSkills', items: t.skills_ai_items, cls: 'skill-tag' },
+                { id: 'techSkills', items: t.skills_tech_items, cls: 'skill-tag-plain' },
+            ];
+            groups.forEach(g => {
+                const container = document.getElementById(g.id);
+                container.innerHTML = '';
+                g.items.forEach(s => {
+                    const tag = document.createElement('span');
+                    tag.className = g.cls;
+                    tag.textContent = s;
+                    container.appendChild(tag);
+                });
+            });
+        }
+
+        function renderStaticText(lang) {
+            const t = TRANSLATIONS[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (t[key] !== undefined) {
+                    el.textContent = t[key];
+                }
+            });
+        }
+
+        function setLang(lang) {
+            currentLang = lang;
+            renderStaticText(lang);
+            renderSkills(lang);
+            document.documentElement.lang = lang;
+            document.getElementById('langToggle').textContent = lang === 'ru' ? 'EN' : 'RU';
+            localStorage.setItem('cv-lang', lang);
+        }
+
+        function toggleLang() {
+            setLang(currentLang === 'ru' ? 'en' : 'ru');
+        }
+
+        function initCarousel() {
+            const el = document.querySelector('.carousel');
+            if (!el) return;
+            const inner = el.querySelector('.carousel-inner');
+            const slides = inner.querySelectorAll('.carousel-slide');
+            const dots = el.querySelector('.carousel-dots');
+            const prev = el.querySelector('.carousel-prev');
+            const next = el.querySelector('.carousel-next');
+            let idx = 0;
+
+            function show(i) {
+                idx = i;
+                inner.style.transform = 'translateX(-' + (idx * 100) + '%)';
+                dots.querySelectorAll('.carousel-dot').forEach((d, j) => {
+                    d.classList.toggle('active', j === idx);
+                });
+            }
+
+            slides.forEach((_, i) => {
+                const dot = document.createElement('button');
+                dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+                dot.addEventListener('click', () => show(i));
+                dots.appendChild(dot);
+            });
+
+            prev.addEventListener('click', () => show(idx === 0 ? slides.length - 1 : idx - 1));
+            next.addEventListener('click', () => show(idx === slides.length - 1 ? 0 : idx + 1));
+
+            let sx = 0;
+            inner.addEventListener('touchstart', e => { sx = e.changedTouches[0].screenX; }, { passive: true });
+            inner.addEventListener('touchend', e => {
+                const dx = sx - e.changedTouches[0].screenX;
+                if (Math.abs(dx) > 50) (dx > 0 ? next : prev).click();
+            }, { passive: true });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const saved = localStorage.getItem('cv-lang');
+            setLang(saved === 'en' ? 'en' : 'ru');
+            document.getElementById('langToggle').addEventListener('click', toggleLang);
+            initCarousel();
+        });
+    </script>
+
+</body>
+</html>
