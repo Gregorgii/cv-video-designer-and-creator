@@ -1012,7 +1012,7 @@
                             <img src="works-ss-5.png" alt="Скриншот проекта">
                         </div>
                         <div class="carousel-slide">
-                            <video src="__Medium_shot__A_cartoon_Subway_Surfers_character_in_a_blue_hoodie_runs_at_full_speed_along_subway_t_seed4063749714.mp4" autoplay loop muted playsinline></video>
+                            <video autoplay loop muted playsinline><source src="subway-surfers.mp4" type="video/mp4"></video>
                         </div>
                         <div class="carousel-slide">
                             <img src="works-nano-juice.png" alt="Nano Banana — juice carton">
@@ -1297,11 +1297,18 @@
             let idx = 0;
 
             function show(i) {
+                slides.forEach(slide => {
+                    const v = slide.querySelector('video');
+                    if (v) v.pause();
+                });
                 idx = i;
                 inner.style.transform = 'translateX(-' + (idx * 100) + '%)';
                 dots.querySelectorAll('.carousel-dot').forEach((d, j) => {
                     d.classList.toggle('active', j === idx);
                 });
+                const cur = slides[idx];
+                const v = cur.querySelector('video');
+                if (v) { v.currentTime = 0; v.play().catch(() => {}); }
             }
 
             slides.forEach((_, i) => {
